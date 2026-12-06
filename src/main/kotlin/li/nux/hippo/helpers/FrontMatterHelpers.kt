@@ -57,7 +57,6 @@ fun updateAlbumMarkdownDocs(
         albums.sortedBy { it.title }.forEach {
             existingAlbumFromFrontMatter?.also { afm ->
                 it.title = afm.title.replace('_', ' ')
-                it.albumTitle = afm.albumTitle.replace('_', ' ')
                 it.description = afm.description
                 it.coverImage = afm.coverImage
             }

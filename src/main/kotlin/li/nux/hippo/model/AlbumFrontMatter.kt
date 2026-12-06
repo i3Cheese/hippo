@@ -15,7 +15,6 @@ data class Album(
     val albumId: String,
     val controlCode: String,
     var title: String = "",
-    var albumTitle: String = "",
     var description: String = "",
     var coverImage: String? = null,
     val lastUpdated: String = formatter.format(LocalDateTime.now()),
@@ -29,7 +28,6 @@ data class Album(
                     images.first().album,
                 ).joinToString(",").let { Base64.getEncoder().encodeToString(it.encodeToByteArray()) },
                 title = capitalize(images.first().album),
-                albumTitle = capitalize(images.first().album),
                 description = "Insert album description here",
                 coverImage = images.first().getReference(),
                 lastUpdated = formatter.format(
@@ -47,7 +45,6 @@ data class Album(
                     "/",
                 ).joinToString(",").let { Base64.getEncoder().encodeToString(it.encodeToByteArray()) },
                 title = "Albums",
-                albumTitle = "Albums",
                 description = "Insert description here",
                 coverImage = null,
             )
